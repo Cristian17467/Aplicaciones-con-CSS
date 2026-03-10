@@ -1,25 +1,22 @@
 :root {
-    --bg-dark: #0f0f0f;
+    --bg-dark: #121212;
     --nav-white: #ffffff;
     --success-neon: #2dfc52;
 }
 
-* {
-    margin: 0; padding: 0; box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
 
-body, html {
-    height: 100%;
-    background-color: var(--bg-dark);
-    color: white;
-}
+body, html { height: 100%; background-color: var(--bg-dark); color: white; }
 
 .text-success-custom { color: var(--success-neon); }
 
-/* --- NAVBAR --- */
+/* Espaciados globales */
+.pt-navbar { padding-top: 100px; }
+.pb-footer { padding-bottom: 100px; } /* Espacio para que el menu inferior flote */
+
+/* --- NAVBAR GLASSMORPHISM --- */
 .custom-navbar {
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(15px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -29,103 +26,94 @@ body, html {
     color: #000 !important;
     border-radius: 20px;
     font-weight: 600;
-    padding: 5px 20px !important;
+    padding: 6px 22px !important;
     box-shadow: 0 0 15px rgba(45, 252, 82, 0.4);
 }
 
-/* --- MAIN CONTENT ADJUST --- */
-.main-content {
-    height: 100vh;
-    padding-top: 60px;
-    padding-bottom: 80px;
-}
-
-/* --- MENÚ CIRCULAR CON GLOW --- */
-.circular-menu-wrapper {
+/* --- MENÚ CIRCULAR CENTRAL --- */
+.organic-menu {
     position: relative;
-    height: 380px;
+    width: 300px;
+    height: 300px;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.circular-menu .toggle {
+.organic-menu .toggle {
+    position: absolute;
     width: 70px; height: 70px;
     background: #fff; border-radius: 50%;
     display: flex; justify-content: center; align-items: center;
     cursor: pointer; font-size: 2.5rem; z-index: 1000;
-    transition: 0.5s; color: #333;
+    color: #333; transition: 0.5s;
 }
 
-.circular-menu:hover .toggle {
+.organic-menu:hover .toggle {
     transform: rotate(360deg);
     color: var(--success-neon);
     box-shadow: 0 0 30px var(--success-neon);
 }
 
-.circular-menu li {
+.organic-menu li {
     position: absolute;
     list-style: none;
     transform: rotate(0deg) translateX(0px);
     opacity: 0;
-    transition: 0.5s;
-    transition-delay: calc(0.05s * var(--i));
+    transition: 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    transition-delay: calc(0.04s * var(--i));
+    pointer-events: none;
 }
 
-.circular-menu:hover li {
+.organic-menu:hover li {
     opacity: 1;
-    transform: rotate(calc(360deg / 8 * var(--i))) translateX(130px);
+    pointer-events: auto;
+    /* Lógica asimétrica (espiral) */
+    transform: rotate(calc(360deg / 8 * var(--i))) translateX(calc(100px + (var(--i) * 5px)));
 }
 
-.circular-menu li a {
+.organic-menu li a {
     display: flex; justify-content: center; align-items: center;
     width: 55px; height: 55px;
     background: #fff; border-radius: 50%;
     transform: rotate(calc(360deg / -8 * var(--i)));
     color: var(--clr); font-size: 1.6rem;
-    box-shadow: 0 0 15px var(--clr); /* Glow inicial */
-    transition: 0.3s; text-decoration: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    text-decoration: none;
+    transition: 0.3s;
 }
 
-.circular-menu li:hover a {
-    background: var(--clr);
-    color: #fff;
-    box-shadow: 0 0 40px var(--clr); /* Mega Glow en hover */
-    transform: rotate(calc(360deg / -8 * var(--i))) scale(1.2);
+.organic-menu:hover li a { box-shadow: 0 0 15px var(--clr); }
+
+.organic-menu li:hover a {
+    background: var(--clr); color: #fff;
+    box-shadow: 0 0 30px var(--clr); scale: 1.2;
 }
 
-/* --- NAV INFERIOR CON EFECTO OLA --- */
-.navigation-container {
-    position: fixed;
-    bottom: 100px;
-    z-index: 2000;
-}
-
+/* --- CAMBIO 3: NAVEGACIÓN INFERIOR CLÁSICA (Fiel al original) --- */
 .navigation {
-    width: 420px; height: 70px;
+    width: 400px; height: 70px;
     background: #fff; border-radius: 20px;
     display: flex; justify-content: center; align-items: center;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
 
 .navigation ul {
-    display: flex; align-items: center;
+    display: flex; width: 350px;
     padding: 0; margin: 0;
-    transition: 0.5s;
 }
 
 .navigation ul li {
     position: relative; list-style: none;
     width: 70px; height: 70px; z-index: 1;
-    transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
-
-/* Efecto Ola: Separación al interactuar */
-.navigation ul:hover li { margin: 0 5px; }
-.navigation ul li.active { margin: 0 15px; }
 
 .navigation ul li a {
     display: flex; flex-direction: column; align-items: center;
     text-decoration: none;
+    position: relative;
+    width: 100%;
 }
 
 .navigation ul li a .icon {
@@ -134,7 +122,9 @@ body, html {
 }
 
 .navigation ul li.active a .icon {
-    transform: translateY(-35px); color: #fff;
+    /* El icono sube dramáticamente para entrar en el círculo verde */
+    transform: translateY(-35px);
+    color: #fff;
 }
 
 .navigation ul li a .text {
@@ -145,39 +135,54 @@ body, html {
 }
 
 .navigation ul li.active a .text {
-    opacity: 1; transform: translateY(12px);
+    opacity: 1; transform: translateY(15px);
 }
 
+/* INDICADOR CLÁSICO: Círculo verde que sobresale */
 .indicator {
-    position: absolute; top: -50%;
+    position: absolute;
+    top: -50%; /* Sobresale por la mitad */
     width: 70px; height: 70px;
     background: var(--success-neon);
-    border-radius: 50%; border: 6px solid var(--bg-dark);
+    border-radius: 50%;
+    border: 6px solid var(--bg-dark); /* Borde del color del fondo */
     transition: 0.5s;
+    box-shadow: 0 5px 15px rgba(45, 252, 82, 0.4);
 }
 
-/* Centrado del indicador basado en el efecto ola */
-.navigation ul li:nth-child(1).active ~ .indicator { transform: translateX(-170px); }
-.navigation ul li:nth-child(2).active ~ .indicator { transform: translateX(-85px); }
-.navigation ul li:nth-child(3).active ~ .indicator { transform: translateX(0px); }
-.navigation ul li:nth-child(4).active ~ .indicator { transform: translateX(85px); }
-.navigation ul li:nth-child(5).active ~ .indicator { transform: translateX(170px); }
+/* Curvas laterales de la muesca */
+.indicator::before {
+    content: ''; position: absolute;
+    top: 50%; left: -22px;
+    width: 20px; height: 20px;
+    background: transparent;
+    border-top-right-radius: 20px;
+    box-shadow: 1px -10px 0 0 var(--bg-dark);
+}
 
-/* --- FOOTER FIXED --- */
+.indicator::after {
+    content: ''; position: absolute;
+    top: 50%; right: -22px;
+    width: 20px; height: 20px;
+    background: transparent;
+    border-top-left-radius: 20px;
+    box-shadow: -1px -10px 0 0 var(--bg-dark);
+}
+
+/* Lógica de movimiento */
+.navigation ul li:nth-child(1).active ~ .indicator { transform: translateX(calc(70px * 0)); }
+.navigation ul li:nth-child(2).active ~ .indicator { transform: translateX(calc(70px * 1)); }
+.navigation ul li:nth-child(3).active ~ .indicator { transform: translateX(calc(70px * 2)); }
+.navigation ul li:nth-child(4).active ~ .indicator { transform: translateX(calc(70px * 3)); }
+.navigation ul li:nth-child(5).active ~ .indicator { transform: translateX(calc(70px * 4)); }
+
+/* --- FOOTER FIXED (GLASSMORPHISM) --- */
 .custom-footer {
     background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(15px);
+    backdrop-filter: blur(10px);
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 10px 0;
+    z-index: 3000;
 }
 
-.footer-icons a {
-    color: white; font-size: 1.4rem;
-    margin: 0 10px; transition: 0.3s;
-}
-
-.footer-icons a:hover {
-    color: var(--success-neon);
-    transform: translateY(-3px);
-    display: inline-block;
-}
+.footer-icons a { color: white; font-size: 1.4rem; margin: 0 10px; transition: 0.3s; }
+.footer-icons a:hover { color: var(--success-neon); transform: translateY(-3px); display: inline-block; }
