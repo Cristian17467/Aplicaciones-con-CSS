@@ -1,84 +1,60 @@
-/* --- VARIABLES Y RESET --- */
 :root {
-    --bg-dark: #1a1a1b;
+    --bg-dark: #0f0f0f;
     --nav-white: #ffffff;
     --success-neon: #2dfc52;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    margin: 0; padding: 0; box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
 }
 
-body {
+body, html {
+    height: 100%;
     background-color: var(--bg-dark);
     color: white;
-    overflow-x: hidden;
-    padding-bottom: 150px; /* Espacio para el menu inferior */
 }
 
 .text-success-custom { color: var(--success-neon); }
 
-/* --- NAVBAR GLASSMORPHISM --- */
+/* --- NAVBAR --- */
 .custom-navbar {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(15px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 1rem 0;
-    z-index: 3000;
 }
-
-.nav-link {
-    margin: 0 10px;
-    font-weight: 500;
-    transition: 0.3s;
-}
-
-.nav-link:hover { color: var(--success-neon) !important; }
 
 .btn-contact {
     background: var(--success-neon);
-    color: #1a1a1a !important;
-    border-radius: 25px;
-    padding: 8px 25px !important;
+    color: #000 !important;
+    border-radius: 20px;
     font-weight: 600;
-    box-shadow: 0 0 15px rgba(45, 252, 82, 0.3);
+    padding: 5px 20px !important;
+    box-shadow: 0 0 15px rgba(45, 252, 82, 0.4);
 }
 
-/* --- MENÚ CIRCULAR RESPONSIVO --- */
+/* --- MAIN CONTENT ADJUST --- */
+.main-content {
+    height: 100vh;
+    padding-top: 60px;
+    padding-bottom: 80px;
+}
+
+/* --- MENÚ CIRCULAR CON GLOW --- */
 .circular-menu-wrapper {
     position: relative;
-    height: 300px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.circular-menu {
-    position: relative;
-    width: 60px;
-    height: 60px;
+    height: 380px;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
 .circular-menu .toggle {
-    position: absolute;
-    width: 70px;
-    height: 70px;
-    background: #fff;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    font-size: 2.5rem;
-    z-index: 1000;
-    color: #333;
-    transition: 0.5s;
+    width: 70px; height: 70px;
+    background: #fff; border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    cursor: pointer; font-size: 2.5rem; z-index: 1000;
+    transition: 0.5s; color: #333;
 }
 
 .circular-menu:hover .toggle {
@@ -94,154 +70,114 @@ body {
     opacity: 0;
     transition: 0.5s;
     transition-delay: calc(0.05s * var(--i));
-    pointer-events: none;
 }
 
 .circular-menu:hover li {
     opacity: 1;
-    pointer-events: auto;
-    transform: rotate(calc(360deg / 8 * var(--i))) translateX(120px);
+    transform: rotate(calc(360deg / 8 * var(--i))) translateX(130px);
 }
 
 .circular-menu li a {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 50px;
-    height: 50px;
-    background: #fff;
-    border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    width: 55px; height: 55px;
+    background: #fff; border-radius: 50%;
     transform: rotate(calc(360deg / -8 * var(--i)));
-    color: var(--clr);
-    font-size: 1.5rem;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-    text-decoration: none;
-    transition: 0.3s;
+    color: var(--clr); font-size: 1.6rem;
+    box-shadow: 0 0 15px var(--clr); /* Glow inicial */
+    transition: 0.3s; text-decoration: none;
 }
 
 .circular-menu li:hover a {
     background: var(--clr);
     color: #fff;
+    box-shadow: 0 0 40px var(--clr); /* Mega Glow en hover */
     transform: rotate(calc(360deg / -8 * var(--i))) scale(1.2);
 }
 
-/* --- NAVEGACIÓN INFERIOR --- */
+/* --- NAV INFERIOR CON EFECTO OLA --- */
 .navigation-container {
     position: fixed;
-    bottom: 25px;
-    z-index: 2500;
+    bottom: 100px;
+    z-index: 2000;
 }
 
 .navigation {
-    width: 400px;
-    height: 70px;
-    background: #fff;
-    border-radius: 15px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    width: 420px; height: 70px;
+    background: #fff; border-radius: 20px;
+    display: flex; justify-content: center; align-items: center;
 }
 
 .navigation ul {
-    display: flex;
-    width: 350px;
-    margin: 0; padding: 0;
+    display: flex; align-items: center;
+    padding: 0; margin: 0;
+    transition: 0.5s;
 }
 
 .navigation ul li {
-    position: relative;
-    list-style: none;
-    width: 70px;
-    height: 70px;
-    z-index: 1;
+    position: relative; list-style: none;
+    width: 70px; height: 70px; z-index: 1;
+    transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
+/* Efecto Ola: Separación al interactuar */
+.navigation ul:hover li { margin: 0 5px; }
+.navigation ul li.active { margin: 0 15px; }
+
 .navigation ul li a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    display: flex; flex-direction: column; align-items: center;
     text-decoration: none;
 }
 
 .navigation ul li a .icon {
-    line-height: 75px;
-    font-size: 1.5rem;
-    color: #333;
-    transition: 0.5s;
+    line-height: 75px; font-size: 1.5rem;
+    color: #333; transition: 0.5s;
 }
 
 .navigation ul li.active a .icon {
-    transform: translateY(-35px);
-    color: #fff;
+    transform: translateY(-35px); color: #fff;
 }
 
 .navigation ul li a .text {
-    position: absolute;
+    position: absolute; font-size: 0.75rem;
+    font-weight: 600; opacity: 0;
+    transform: translateY(20px); transition: 0.5s;
     color: #333;
-    font-weight: 500;
-    font-size: 0.75rem;
-    transition: 0.5s;
-    opacity: 0;
-    transform: translateY(20px);
 }
 
 .navigation ul li.active a .text {
-    opacity: 1;
-    transform: translateY(12px);
+    opacity: 1; transform: translateY(12px);
 }
 
 .indicator {
-    position: absolute;
-    top: -50%;
-    width: 70px;
-    height: 70px;
+    position: absolute; top: -50%;
+    width: 70px; height: 70px;
     background: var(--success-neon);
-    border-radius: 50%;
-    border: 6px solid var(--bg-dark);
+    border-radius: 50%; border: 6px solid var(--bg-dark);
     transition: 0.5s;
 }
 
-/* Lógica de traslación */
-.navigation ul li:nth-child(1).active ~ .indicator { transform: translateX(calc(70px * 0)); }
-.navigation ul li:nth-child(2).active ~ .indicator { transform: translateX(calc(70px * 1)); }
-.navigation ul li:nth-child(3).active ~ .indicator { transform: translateX(calc(70px * 2)); }
-.navigation ul li:nth-child(4).active ~ .indicator { transform: translateX(calc(70px * 3)); }
-.navigation ul li:nth-child(5).active ~ .indicator { transform: translateX(calc(70px * 4)); }
+/* Centrado del indicador basado en el efecto ola */
+.navigation ul li:nth-child(1).active ~ .indicator { transform: translateX(-170px); }
+.navigation ul li:nth-child(2).active ~ .indicator { transform: translateX(-85px); }
+.navigation ul li:nth-child(3).active ~ .indicator { transform: translateX(0px); }
+.navigation ul li:nth-child(4).active ~ .indicator { transform: translateX(85px); }
+.navigation ul li:nth-child(5).active ~ .indicator { transform: translateX(170px); }
 
-/* --- FOOTER MODERNO --- */
+/* --- FOOTER FIXED --- */
 .custom-footer {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(10px);
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    padding: 40px 0;
-    margin-top: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 0;
 }
 
 .footer-icons a {
-    color: white;
-    font-size: 1.5rem;
-    margin: 0 15px;
-    transition: 0.3s;
-    text-decoration: none;
+    color: white; font-size: 1.4rem;
+    margin: 0 10px; transition: 0.3s;
 }
 
 .footer-icons a:hover {
     color: var(--success-neon);
-    text-shadow: 0 0 10px var(--success-neon);
-    transform: translateY(-5px);
+    transform: translateY(-3px);
     display: inline-block;
-}
-
-/* --- RESPONSIVIDAD EXTRA --- */
-@media (max-width: 576px) {
-    .navigation { width: 320px; }
-    .navigation ul { width: 280px; }
-    .navigation ul li { width: 56px; }
-    .indicator { width: 56px; height: 56px; top: -40%; }
-    /* Re-ajuste de traslación para móviles */
-    .navigation ul li:nth-child(1).active ~ .indicator { transform: translateX(calc(56px * 0)); }
-    .navigation ul li:nth-child(2).active ~ .indicator { transform: translateX(calc(56px * 1)); }
-    .navigation ul li:nth-child(3).active ~ .indicator { transform: translateX(calc(56px * 2)); }
-    .navigation ul li:nth-child(4).active ~ .indicator { transform: translateX(calc(56px * 3)); }
-    .navigation ul li:nth-child(5).active ~ .indicator { transform: translateX(calc(56px * 4)); }
 }
