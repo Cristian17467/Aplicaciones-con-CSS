@@ -2,21 +2,22 @@ const listItems = document.querySelectorAll('.navigation .list');
 const indicator = document.querySelector('.indicator');
 
 /**
- * Actualiza el indicador y el estado activo al pasar el mouse
+ * Función para actualizar el estado del menú inferior
+ * al pasar el mouse por encima (hover fluido)
  */
 function handleHover() {
     listItems.forEach((item) => item.classList.remove('active'));
     this.classList.add('active');
     
-    // Obtener el color definido en el HTML y aplicarlo al indicador
-    const newColor = this.getAttribute('data-color');
-    indicator.style.background = newColor;
-    indicator.style.boxShadow = `0 0 25px ${newColor}`;
+    // Obtener el color desde el atributo data-color del HTML
+    const activeColor = this.getAttribute('data-color');
+    indicator.style.background = activeColor;
+    indicator.style.boxShadow = `0 0 25px ${activeColor}`;
 }
 
-// Escuchar el evento de hover para el efecto "de corrido"
+// Escuchar el evento de mouseover para que el indicador se mueva "de corrido"
 listItems.forEach((item) => {
     item.addEventListener('mouseover', handleHover);
 });
 
-console.log("Magic UI Suite: Cargado con footer y centrado profesional.");
+console.log("Magic UI Master: Sistema cargado correctamente.");
