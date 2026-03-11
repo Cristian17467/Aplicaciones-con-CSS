@@ -25,11 +25,54 @@ body, html { height: 100%; margin: 0; font-family: 'Poppins', sans-serif; overfl
 .glass-effect-footer { border: none; border-top: 1px solid var(--glass-border); }
 .extra-small { font-size: 0.7rem; }
 
-/* POSICIONAMIENTO EXTREMO */
+/* POSICIONAMIENTO */
 .mt-titulo-top { margin-top: 85px; } 
 .mb-footer-near { margin-bottom: 12px; }
 
-/* MENÚ CIRCULAR CON ILUMINACIÓN NEÓN INDIVIDUAL */
+/* CENTRADO DEL MENÚ CIRCULAR */
+.organic-menu-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1; /* Asegura que el menú esté en el centro vertical de main */
+}
+
+.organic-menu {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.organic-menu .toggle { 
+    position: absolute; width: 65px; height: 65px; border-radius: 50%; 
+    display: flex; justify-content: center; align-items: center; 
+    z-index: 100; color: #fff; font-size: 1.8rem; transition: 0.5s; cursor: pointer;
+}
+.organic-menu:hover .toggle { transform: rotate(360deg); color: var(--success-neon); box-shadow: 0 0 20px var(--success-neon); }
+
+/* ICONOS DESPLEGABLES CON PULSO NEÓN */
+.organic-menu li {
+    position: absolute;
+    list-style: none;
+    transition: 0.5s;
+    transition-delay: calc(0.05s * var(--i));
+    transform: rotate(0deg) translateY(0px); /* Vuelven al centro al quitar el hover */
+}
+
+.organic-menu:hover li {
+    transform: rotate(calc(360deg / 8 * var(--i))) translateY(calc(-1 * var(--r)));
+}
+
+.organic-menu li a { 
+    display: flex; justify-content: center; align-items: center; 
+    width: 45px; height: 45px; border-radius: 50%; 
+    transform: rotate(calc(-360deg / 8 * var(--i))); 
+    color: #fff; text-decoration: none; transition: 0.3s;
+}
+
 .glow-item {
     box-shadow: 0 0 10px var(--clr);
     animation: glow-pulse 2.5s infinite ease-in-out;
@@ -40,21 +83,9 @@ body, html { height: 100%; margin: 0; font-family: 'Poppins', sans-serif; overfl
     50% { box-shadow: 0 0 20px var(--clr); opacity: 1; }
 }
 
-.organic-menu .toggle { 
-    position: absolute; width: 60px; height: 60px; border-radius: 50%; 
-    display: flex; justify-content: center; align-items: center; 
-    z-index: 100; color: #fff; font-size: 1.6rem; transition: 0.5s; cursor: pointer;
-}
-.organic-menu li { position: absolute; list-style: none; left: 10px; opacity: 0; transition: 0.5s; }
-.organic-menu:hover li { opacity: 1; transform: rotate(calc(360deg / 8 * var(--i))) translateY(calc(-1 * var(--r))); }
-.organic-menu li a { 
-    display: flex; justify-content: center; align-items: center; width: 45px; height: 45px; 
-    border-radius: 50%; transform: rotate(calc(-360deg / 8 * var(--i))); 
-    color: #fff; text-decoration: none; transition: 0.3s;
-}
-.organic-menu li:hover a { background: var(--clr) !important; scale: 1.15; box-shadow: 0 0 35px var(--clr); border: none; }
+.organic-menu li:hover a { background: var(--clr) !important; scale: 1.2; box-shadow: 0 0 35px var(--clr); border: none; }
 
-/* MENÚ WAVE CRISTALINO */
+/* MENÚ WAVE */
 .navigation { width: 370px; height: 60px; border-radius: 18px; position: relative; display: flex; justify-content: center; align-items: center; }
 .navigation ul { display: flex; width: 100%; padding: 0; margin: 0; justify-content: center; }
 .navigation ul li { list-style: none; position: relative; width: 60px; height: 60px; z-index: 1; }
@@ -64,7 +95,7 @@ body, html { height: 100%; margin: 0; font-family: 'Poppins', sans-serif; overfl
 .navigation ul li.active a .icon { transform: translateY(-30px); }
 .navigation ul li.active a .text { opacity: 1; transform: translateY(8px); }
 
-/* INDICADOR WAVE */
+/* INDICADOR */
 .indicator { 
     position: absolute; top: -50%; width: 60px; height: 60px; 
     background: var(--success-neon); border-radius: 50%; border: 6px solid #080808; 
