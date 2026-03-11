@@ -1,173 +1,49 @@
 :root {
-    --bg-dark: #121212;
-    --nav-white: #ffffff;
+    --bg-dark: #0f0f0f;
     --success-neon: #2dfc52;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-
-body, html { height: 100%; background-color: var(--bg-dark); color: white; }
-
+body { background-color: var(--bg-dark); color: white; font-family: 'Poppins', sans-serif; }
 .text-success-custom { color: var(--success-neon); }
 
-/* Espaciados globales */
-.pt-navbar { padding-top: 80px; }
+/* Navbar y Footer Glassmorphism */
+.custom-navbar { background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.1); }
+.btn-contact { background: var(--success-neon); color: #000 !important; border-radius: 20px; font-weight: 600; }
+.custom-footer { background: rgba(255, 255, 255, 0.05); border-top: 1px solid rgba(255,255,255,0.1); }
 
-/* --- CAMBIO 1: TÍTULO MÁS ARRIBA --- */
-.mt-title {
-    margin-top: -50px; /* Margen negativo para subirlo */
-    margin-bottom: 50px;
-}
+/* Menú Circular Central */
+.organic-menu-wrapper { position: relative; height: 300px; display: flex; justify-content: center; align-items: center; }
+.organic-menu .toggle { width: 70px; height: 70px; background: #fff; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 100; transition: 0.5s; color: #333; font-size: 2rem; }
+.organic-menu:hover .toggle { transform: rotate(360deg); box-shadow: 0 0 30px var(--success-neon); color: var(--success-neon); }
+.organic-menu li { position: absolute; list-style: none; opacity: 0; transition: 0.5s; transition-delay: calc(0.05s * var(--i)); }
+.organic-menu:hover li { opacity: 1; transform: rotate(calc(360deg / 8 * var(--i))) translateX(var(--r)); }
+.organic-menu li a { display: flex; justify-content: center; align-items: center; width: 50px; height: 50px; background: #fff; border-radius: 50%; transform: rotate(calc(-360deg / 8 * var(--i))); color: var(--clr); box-shadow: 0 0 15px var(--clr); text-decoration: none; }
 
-/* --- NAVBAR GLASSMORPHISM --- */
-.custom-navbar {
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
+/* Menú Wave Inferior (Hundido al pasar el Mouse) */
+.navigation { width: 400px; height: 70px; background: #fff; border-radius: 15px; position: relative; display: flex; justify-content: center; align-items: center; }
+.navigation ul { display: flex; width: 350px; padding: 0; margin: 0; }
+.navigation ul li { list-style: none; position: relative; width: 70px; height: 70px; z-index: 1; }
+.navigation ul li a { display: flex; flex-direction: column; align-items: center; text-decoration: none; width: 100%; }
+.navigation ul li a .icon { line-height: 75px; font-size: 1.5rem; color: #333; transition: 0.3s; }
+.navigation ul li a .text { position: absolute; font-size: 0.75rem; color: #333; opacity: 0; transform: translateY(20px); transition: 0.3s; }
 
-.btn-contact {
-    background: var(--success-neon);
-    color: #000 !important;
-    border-radius: 20px;
-    font-weight: 600;
-    padding: 6px 22px !important;
-    box-shadow: 0 0 15px rgba(45, 252, 82, 0.4);
-}
+/* Efecto Hover: Icono sube, texto aparece */
+.navigation ul li:hover a .icon, .navigation ul li.active a .icon { transform: translateY(-35px); color: #fff; }
+.navigation ul li:hover a .text, .navigation ul li.active a .text { opacity: 1; transform: translateY(10px); }
 
-/* --- MENÚ CIRCULAR CENTRAL (Mantener tal cual) --- */
-.organic-menu {
-    position: relative;
-    width: 300px;
-    height: 300px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.organic-menu .toggle {
-    position: absolute;
-    width: 70px; height: 70px;
-    background: #fff; border-radius: 50%;
-    display: flex; justify-content: center; align-items: center;
-    cursor: pointer; font-size: 2.5rem; z-index: 1000;
-    color: #333; transition: 0.5s;
-}
-
-.organic-menu:hover .toggle {
-    transform: rotate(360deg);
-    color: var(--success-neon);
-    box-shadow: 0 0 30px var(--success-neon);
-}
-
-.organic-menu li {
-    position: absolute;
-    list-style: none;
-    transform: rotate(0deg) translateX(0px);
-    opacity: 0;
-    transition: 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-    transition-delay: calc(0.04s * var(--i));
-}
-
-.organic-menu:hover li {
-    opacity: 1;
-    transform: rotate(calc(360deg / 8 * var(--i))) translateX(calc(100px + (var(--i) * 5px)));
-}
-
-.organic-menu li a {
-    display: flex; justify-content: center; align-items: center;
-    width: 55px; height: 55px;
-    background: #fff; border-radius: 50%;
-    transform: rotate(calc(360deg / -8 * var(--i)));
-    color: var(--clr); font-size: 1.6rem;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.organic-menu:hover li a { box-shadow: 0 0 15px var(--clr); }
-
-.organic-menu li:hover a {
-    background: var(--clr); color: #fff;
-    box-shadow: 0 0 30px var(--clr); scale: 1.2;
-}
-
-/* --- CAMBIO 2: NAV INFERIOR MÁS ABAJO --- */
-.navigation-container {
-    position: fixed;
-    bottom: 0;
-    z-index: 2000;
-}
-
-.mb-nav {
-    margin-bottom: 120px; /* Aumentar margen inferior para bajar el menú */
-}
-
-/* Resto de estilos del menú de abajo (Mantener tal cual) */
-.navigation {
-    width: 400px; height: 70px;
-    background: #fff; border-radius: 15px;
-    display: flex; justify-content: center; align-items: center;
-}
-
-.navigation ul {
-    display: flex; width: 350px;
-    margin: 0; padding: 0;
-}
-
-.navigation ul li {
-    position: relative; list-style: none;
-    width: 70px; height: 70px; z-index: 1;
-}
-
-.navigation ul li a {
-    display: flex; flex-direction: column;
-    align-items: center; text-decoration: none;
-}
-
-.navigation ul li a .icon {
-    line-height: 75px; font-size: 1.5rem;
-    color: #333; transition: 0.5s;
-}
-
-.navigation ul li.active a .icon {
-    transform: translateY(-35px);
-    color: #fff;
-}
-
-.navigation ul li a .text {
-    position: absolute; font-size: 0.75rem;
-    font-weight: 500; transition: 0.5s;
-    opacity: 0; transform: translateY(20px);
-    color: #333;
-}
-
-.navigation ul li.active a .text {
-    opacity: 1; transform: translateY(12px);
-}
-
+/* Indicador (Muesca curva) */
 .indicator {
-    position: absolute; top: -50%;
-    width: 70px; height: 70px;
-    background: var(--success-neon);
-    border-radius: 50%; border: 6px solid var(--bg-dark);
-    transition: 0.5s;
+    position: absolute; top: -50%; width: 70px; height: 70px;
+    background: var(--success-neon); border-radius: 50%; border: 6px solid var(--bg-dark);
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
+/* Curvas de los lados para efecto hundido */
+.indicator::before { content: ''; position: absolute; top: 50%; left: -22px; width: 20px; height: 20px; background: transparent; border-top-right-radius: 20px; box-shadow: 1px -10px 0 0 var(--bg-dark); }
+.indicator::after { content: ''; position: absolute; top: 50%; right: -22px; width: 20px; height: 20px; background: transparent; border-top-left-radius: 20px; box-shadow: -1px -10px 0 0 var(--bg-dark); }
 
-/* Lógica de movimiento */
-.navigation ul li:nth-child(1).active ~ .indicator { transform: translateX(calc(70px * 0)); }
-.navigation ul li:nth-child(2).active ~ .indicator { transform: translateX(calc(70px * 1)); }
-.navigation ul li:nth-child(3).active ~ .indicator { transform: translateX(calc(70px * 2)); }
-.navigation ul li:nth-child(4).active ~ .indicator { transform: translateX(calc(70px * 3)); }
-.navigation ul li:nth-child(5).active ~ .indicator { transform: translateX(calc(70px * 4)); }
-
-/* --- FOOTER FIXED (GLASSMORPHISM) --- */
-.custom-footer {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(10px);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    z-index: 3000;
-}
-
-.footer-icons a { color: white; font-size: 1.4rem; margin: 0 10px; transition: 0.3s; }
-.footer-icons a:hover { color: var(--success-neon); transform: translateY(-3px); display: inline-block; }
+/* Movimiento del indicador según el li hover o active */
+.navigation ul li:nth-child(1):hover ~ .indicator, .navigation ul li:nth-child(1).active ~ .indicator { transform: translateX(calc(70px * 0)); }
+.navigation ul li:nth-child(2):hover ~ .indicator, .navigation ul li:nth-child(2).active ~ .indicator { transform: translateX(calc(70px * 1)); }
+.navigation ul li:nth-child(3):hover ~ .indicator, .navigation ul li:nth-child(3).active ~ .indicator { transform: translateX(calc(70px * 2)); }
+.navigation ul li:nth-child(4):hover ~ .indicator, .navigation ul li:nth-child(4).active ~ .indicator { transform: translateX(calc(70px * 3)); }
+.navigation ul li:nth-child(5):hover ~ .indicator, .navigation ul li:nth-child(5).active ~ .indicator { transform: translateX(calc(70px * 4)); }
