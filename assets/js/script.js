@@ -2,23 +2,21 @@ const listItems = document.querySelectorAll('.navigation .list');
 const indicator = document.querySelector('.indicator');
 
 /**
- * Función para actualizar el estado visual del menú inferior
- * al pasar el mouse (hover corrido)
+ * Actualiza el indicador y el estado activo al pasar el mouse
  */
-function handleMove() {
-    // Quitamos la clase active de todos para que el hover mande
+function handleHover() {
     listItems.forEach((item) => item.classList.remove('active'));
     this.classList.add('active');
     
-    // Cambiamos el color neón del indicador según el atributo data-color
+    // Obtener el color definido en el HTML y aplicarlo al indicador
     const newColor = this.getAttribute('data-color');
     indicator.style.background = newColor;
     indicator.style.boxShadow = `0 0 25px ${newColor}`;
 }
 
-// Escuchamos el evento mouseover para el efecto fluido
+// Escuchar el evento de hover para el efecto "de corrido"
 listItems.forEach((item) => {
-    item.addEventListener('mouseover', handleMove);
+    item.addEventListener('mouseover', handleHover);
 });
 
-console.log("Magic App: Distribución y efectos listos.");
+console.log("Magic UI Suite: Cargado con footer y centrado profesional.");
