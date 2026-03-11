@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Magic Interface - Versión Final</title>
-    
+    <title>Magic Interactive Wave UI v2</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -27,64 +26,60 @@
         </div>
     </nav>
 
-    <main class="container-fluid min-vh-100 d-flex flex-column justify-content-between pt-navbar pb-footer">
+    <main class="container-fluid min-vh-100 d-flex flex-column justify-content-center align-items-center pt-navbar">
         
-        <div class="text-center text-white mt-5 animate-fade-in">
-            <h1 class="display-4 fw-bold">Dynamic <span class="text-success-custom">Wave</span></h1>
-            <p class="lead opacity-75">Navegación orgánica con efectos neón</p>
+        <div class="text-center text-white mt-title animate-fade-in">
+            <h1 class="display-4 fw-bold">Interactive <span class="text-success-custom">Wave UI</span></h1>
+            <p class="lead opacity-75">Navegación fluida con efectos neón</p>
         </div>
 
-        <div class="d-flex justify-content-center align-items-center flex-grow-1">
-            <div class="organic-menu">
-                <div class="toggle"><ion-icon name="share-social-outline"></ion-icon></div>
-                <li style="--i:0;--clr:#1877f2"><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
-                <li style="--i:1;--clr:#25d366"><a href="#"><i class="fa-brands fa-whatsapp"></i></a></li>
-                <li style="--i:2;--clr:#1da1f2"><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
-                <li style="--i:3;--clr:#ff0000"><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
-                <li style="--i:4;--clr:#c32aa3"><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
-                <li style="--i:5;--clr:#0a66c2"><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
-                <li style="--i:6;--clr:#333"><a href="#"><i class="fa-brands fa-github"></i></a></li>
-                <li style="--i:7;--clr:#ff4500"><a href="#"><i class="fa-brands fa-reddit"></i></a></li>
-            </div>
+        <div class="organic-menu">
+            <div class="toggle"><ion-icon name="share-social-outline"></ion-icon></div>
+            <li style="--i:0;--clr:#1877f2"><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+            <li style="--i:1;--clr:#25d366"><a href="#"><i class="fa-brands fa-whatsapp"></i></a></li>
+            <li style="--i:2;--clr:#1da1f2"><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
+            <li style="--i:3;--clr:#ff0000"><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
+            <li style="--i:4;--clr:#c32aa3"><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+            <li style="--i:5;--clr:#0a66c2"><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
+            <li style="--i:6;--clr:#333"><a href="#"><i class="fa-brands fa-github"></i></a></li>
+            <li style="--i:7;--clr:#ff4500"><a href="#"><i class="fa-brands fa-reddit"></i></a></li>
         </div>
 
-        <div class="d-flex justify-content-center mb-5 pb-3">
-            <div class="navigation-container">
-                <div class="navigation">
-                    <ul>
-                        <li class="list active">
-                            <a href="#">
-                                <span class="icon"><ion-icon name="home-outline"></ion-icon></span>
-                                <span class="text">Home</span>
-                            </a>
-                        </li>
-                        <li class="list">
-                            <a href="#">
-                                <span class="icon"><ion-icon name="person-outline"></ion-icon></span>
-                                <span class="text">Profile</span>
-                            </a>
-                        </li>
-                        <li class="list">
-                            <a href="#">
-                                <span class="icon"><ion-icon name="chatbubble-outline"></ion-icon></span>
-                                <span class="text">Message</span>
-                            </a>
-                        </li>
-                        <li class="list">
-                            <a href="#">
-                                <span class="icon"><ion-icon name="camera-outline"></ion-icon></span>
-                                <span class="text">Photos</span>
-                            </a>
-                        </li>
-                        <li class="list">
-                            <a href="#">
-                                <span class="icon"><ion-icon name="settings-outline"></ion-icon></span>
-                                <span class="text">Settings</span>
-                            </a>
-                        </li>
-                        <div class="indicator"></div>
-                    </ul>
-                </div>
+        <div class="navigation-container mb-nav">
+            <div class="navigation">
+                <ul>
+                    <li class="list active" data-color="#2dfc52">
+                        <a href="#">
+                            <span class="icon"><ion-icon name="home-outline"></ion-icon></span>
+                            <span class="text">Home</span>
+                        </a>
+                    </li>
+                    <li class="list" data-color="#ffa117">
+                        <a href="#">
+                            <span class="icon"><ion-icon name="person-outline"></ion-icon></span>
+                            <span class="text">Profile</span>
+                        </a>
+                    </li>
+                    <li class="list" data-color="#0ef">
+                        <a href="#">
+                            <span class="icon"><ion-icon name="chatbubble-outline"></ion-icon></span>
+                            <span class="text">Message</span>
+                        </a>
+                    </li>
+                    <li class="list" data-color="#f44336">
+                        <a href="#">
+                            <span class="icon"><ion-icon name="camera-outline"></ion-icon></span>
+                            <span class="text">Photos</span>
+                        </a>
+                    </li>
+                    <li class="list" data-color="#b22222">
+                        <a href="#">
+                            <span class="icon"><ion-icon name="settings-outline"></ion-icon></span>
+                            <span class="text">Settings</span>
+                        </a>
+                    </li>
+                    <div class="indicator"></div>
+                </ul>
             </div>
         </div>
     </main>
@@ -92,13 +87,14 @@
     <footer class="custom-footer fixed-bottom animate-fade-in-up">
         <div class="container text-center py-2">
             <div class="row align-items-center">
-                <div class="col-md-4 text-md-start">
+                <div class="col-md-4 text-md-start mb-2 mb-md-0">
                     <small class="text-white-50">Desarrollado por <span class="text-white fw-medium">Tu Nombre</span></small>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-4 mb-2 mb-md-0">
                     <div class="footer-icons">
                         <a href="#"><i class="fa-brands fa-linkedin"></i></a>
                         <a href="#"><i class="fa-brands fa-github"></i></a>
+                        <a href="#"><i class="fa-brands fa-behance"></i></a>
                     </div>
                 </div>
                 <div class="col-md-4 text-md-end">
