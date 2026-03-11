@@ -1,79 +1,70 @@
 :root {
-    --bg-dark: #0f0f0f;
     --success-neon: #2dfc52;
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --blur-val: 12px;
 }
 
-body, html { 
-    height: 100%; 
-    margin: 0; 
-    font-family: 'Poppins', sans-serif; 
-    overflow: hidden; 
+body, html { height: 100%; margin: 0; font-family: 'Poppins', sans-serif; overflow: hidden; }
+
+/* FONDO CON IMAGEN */
+.bg-dark-custom { 
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), 
+                url('../img/fondo.jpg') no-repeat center center fixed;
+    background-size: cover;
 }
 
-/* --- FONDO PERSONALIZADO --- */
-.bg-dark-custom {
-    /* 1. Capa de color oscuro + 2. Tu imagen de fondo */
-    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), 
-                url('../img/fondo.jpg'); 
-    
-    background-size: cover;          /* Cubre toda la pantalla */
-    background-position: center;     /* Centra la imagen */
-    background-repeat: no-repeat;    /* No se repite */
-    background-attachment: fixed;    /* Efecto fijo muy elegante */
-    
-    /* Opcional: añade un ligero desenfoque si quieres que el fondo sea menos distractor */
-    /* backdrop-filter: blur(2px); */
+/* EFECTO CRISTAL (Glassmorphism) */
+.glass-effect, .glass-effect-footer {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(var(--blur-val));
+    -webkit-backdrop-filter: blur(var(--blur-val));
+    border-color: var(--glass-border);
 }
 
-/* Ajuste importante para que el menú Wave se vea bien sobre la imagen */
-.indicator {
-    /* El borde del círculo hundido ahora debe ser negro puro para fundirse con el fondo */
-    border: 6px solid #000; 
-}
-.indicator::before, .indicator::after {
-    /* Las muescas laterales también a negro */
-    box-shadow: 0px -10px 0 0 #000;
-}
+.glass-effect { border-bottom: 1px solid var(--glass-border); }
+.glass-effect-footer { border-top: 1px solid var(--glass-border); position: relative; z-index: 10; }
 
+/* REPOSICIONAMIENTO Y ESPACIADO */
+.mt-titulo-space { margin-top: 135px; } /* Sube el título */
+.mb-footer-space { margin-bottom: 35px; } /* Baja el menú Wave */
+.organic-menu-container { margin-top: -40px; } /* Ajuste de balance central */
+
+/* ELEMENTOS GENERALES */
 .text-success-custom { color: var(--success-neon); }
+.btn-contact { background: var(--success-neon); color: #000 !important; border-radius: 50px; font-weight: 600; padding: 4px 18px !important; font-size: 0.85rem; }
 
-/* Navbar */
-.mt-navbar-space { margin-top: 110px; }
-.custom-navbar { background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.1); }
-.btn-contact { background: var(--success-neon); color: #000 !important; border-radius: 20px; font-weight: 600; padding: 5px 20px !important; }
-
-/* MENÚ CIRCULAR: CENTRADO Y EFECTO NACIMIENTO */
-.organic-menu-container { flex-grow: 1; display: flex; justify-content: center; align-items: center; }
+/* MENÚ CIRCULAR */
 .organic-menu { position: relative; width: 70px; height: 70px; display: flex; justify-content: center; align-items: center; }
-.organic-menu .toggle { position: absolute; width: 70px; height: 70px; background: #fff; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 100; transition: 0.5s; color: #333; font-size: 2rem; }
+.organic-menu .toggle { position: absolute; width: 65px; height: 65px; background: #fff; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 100; color: #333; font-size: 1.8rem; transition: 0.5s; }
 .organic-menu:hover .toggle { transform: rotate(360deg); box-shadow: 0 0 30px var(--success-neon); color: var(--success-neon); }
-.organic-menu li { position: absolute; list-style: none; left: 10px; opacity: 0; transition: 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28); transition-delay: calc(0.05s * var(--i)); }
+.organic-menu li { position: absolute; list-style: none; left: 10px; opacity: 0; transition: 0.5s; transition-delay: calc(0.05s * var(--i)); }
 .organic-menu:hover li { opacity: 1; transform: rotate(calc(360deg / 8 * var(--i))) translateY(calc(-1 * var(--r))); }
-.organic-menu li a { display: flex; justify-content: center; align-items: center; width: 50px; height: 50px; background: #fff; border-radius: 50%; transform: rotate(calc(-360deg / 8 * var(--i))); color: var(--clr); font-size: 1.4rem; box-shadow: 0 0 15px var(--clr); transition: 0.3s; text-decoration: none; }
-.organic-menu li:hover a { scale: 1.2; background: var(--clr); color: #fff; box-shadow: 0 0 35px var(--clr); }
+.organic-menu li a { display: flex; justify-content: center; align-items: center; width: 45px; height: 45px; background: #fff; border-radius: 50%; transform: rotate(calc(-360deg / 8 * var(--i))); color: var(--clr); font-size: 1.2rem; box-shadow: 0 0 15px var(--clr); transition: 0.3s; text-decoration: none; }
+.organic-menu li:hover a { scale: 1.2; background: var(--clr); color: #fff; }
 
-/* MENÚ WAVE INFERIOR (INDICADOR HUNDIDO) */
-.navigation { width: 400px; height: 70px; background: #fff; border-radius: 15px; position: relative; display: flex; justify-content: center; align-items: center; }
-.navigation ul { display: flex; width: 350px; padding: 0; margin: 0; }
-.navigation ul li { list-style: none; position: relative; width: 70px; height: 70px; z-index: 1; }
+/* MENÚ WAVE */
+.navigation { width: 380px; height: 60px; background: #fff; border-radius: 12px; position: relative; display: flex; justify-content: center; align-items: center; }
+.navigation ul { display: flex; width: 100%; padding: 0; margin: 0; justify-content: center; }
+.navigation ul li { list-style: none; position: relative; width: 65px; height: 60px; z-index: 1; }
 .navigation ul li a { display: flex; flex-direction: column; align-items: center; text-decoration: none; width: 100%; }
-.navigation ul li a .icon { line-height: 75px; font-size: 1.5rem; color: #333; transition: 0.3s; }
-.navigation ul li a .text { position: absolute; font-size: 0.75rem; color: #333; opacity: 0; transform: translateY(20px); transition: 0.3s; }
-.navigation ul li:hover a .icon, .navigation ul li.active a .icon { transform: translateY(-35px); color: #fff; }
-.navigation ul li:hover a .text, .navigation ul li.active a .text { opacity: 1; transform: translateY(12px); }
+.navigation ul li a .icon { line-height: 65px; font-size: 1.3rem; color: #333; transition: 0.3s; }
+.navigation ul li a .text { position: absolute; font-size: 0.7rem; color: #333; opacity: 0; transform: translateY(18px); transition: 0.3s; }
+.navigation ul li.active a .icon { transform: translateY(-32px); color: #fff; }
+.navigation ul li.active a .text { opacity: 1; transform: translateY(8px); }
 
-.indicator { position: absolute; top: -50%; width: 70px; height: 70px; background: var(--success-neon); border-radius: 50%; border: 6px solid #050505; transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-.indicator::before { content: ''; position: absolute; top: 50%; left: -22px; width: 20px; height: 20px; background: transparent; border-top-right-radius: 20px; box-shadow: 1px -10px 0 0 #050505; }
-.indicator::after { content: ''; position: absolute; top: 50%; right: -22px; width: 20px; height: 20px; background: transparent; border-top-left-radius: 20px; box-shadow: -1px -10px 0 0 #050505; }
+/* INDICADOR HUNDIDO */
+.indicator { position: absolute; top: -50%; width: 65px; height: 65px; background: var(--success-neon); border-radius: 50%; border: 6px solid #0a0a0a; transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.indicator::before { content: ''; position: absolute; top: 48%; left: -21px; width: 20px; height: 20px; background: transparent; border-top-right-radius: 20px; box-shadow: 1px -10px 0 0 #0a0a0a; }
+.indicator::after { content: ''; position: absolute; top: 48%; right: -21px; width: 20px; height: 20px; background: transparent; border-top-left-radius: 20px; box-shadow: -1px -10px 0 0 #0a0a0a; }
 
-/* Posiciones del indicador por cada botón */
-.navigation ul li:nth-child(1):hover ~ .indicator, .navigation ul li:nth-child(1).active ~ .indicator { transform: translateX(0); }
-.navigation ul li:nth-child(2):hover ~ .indicator, .navigation ul li:nth-child(2).active ~ .indicator { transform: translateX(70px); }
-.navigation ul li:nth-child(3):hover ~ .indicator, .navigation ul li:nth-child(3).active ~ .indicator { transform: translateX(140px); }
-.navigation ul li:nth-child(4):hover ~ .indicator, .navigation ul li:nth-child(4).active ~ .indicator { transform: translateX(210px); }
-.navigation ul li:nth-child(5):hover ~ .indicator, .navigation ul li:nth-child(5).active ~ .indicator { transform: translateX(280px); }
+/* Lógica de Movimiento */
+.navigation ul li:nth-child(1).active ~ .indicator { transform: translateX(-130px); }
+.navigation ul li:nth-child(2).active ~ .indicator { transform: translateX(-65px); }
+.navigation ul li:nth-child(3).active ~ .indicator { transform: translateX(0px); }
+.navigation ul li:nth-child(4).active ~ .indicator { transform: translateX(65px); }
+.navigation ul li:nth-child(5).active ~ .indicator { transform: translateX(130px); }
 
-/* FOOTER */
-.custom-footer { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,0.1); }
-.footer-socials a { color: white; font-size: 1.2rem; margin: 0 10px; transition: 0.3s; display: inline-block; }
-.footer-socials a:hover { color: var(--success-neon); transform: translateY(-3px); }
+/* FOOTER SOCIALS */
+.footer-socials a { color: white; margin: 0 10px; font-size: 1rem; transition: 0.3s; display: inline-block; }
+.footer-socials a:hover { color: var(--success-neon); transform: translateY(-2px); }
