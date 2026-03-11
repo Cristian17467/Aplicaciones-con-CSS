@@ -11,11 +11,28 @@ body, html {
 }
 
 /* --- FONDO PERSONALIZADO --- */
-.bg-dark-custom { 
-    /* Si quieres una imagen, descomenta la siguiente línea y pon tu ruta: */
-    /* background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('../img/tu-fondo.jpg') no-repeat center center fixed; */
-    background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
-    background-size: cover;
+.bg-dark-custom {
+    /* 1. Capa de color oscuro + 2. Tu imagen de fondo */
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), 
+                url('../img/fondo.jpg'); 
+    
+    background-size: cover;          /* Cubre toda la pantalla */
+    background-position: center;     /* Centra la imagen */
+    background-repeat: no-repeat;    /* No se repite */
+    background-attachment: fixed;    /* Efecto fijo muy elegante */
+    
+    /* Opcional: añade un ligero desenfoque si quieres que el fondo sea menos distractor */
+    /* backdrop-filter: blur(2px); */
+}
+
+/* Ajuste importante para que el menú Wave se vea bien sobre la imagen */
+.indicator {
+    /* El borde del círculo hundido ahora debe ser negro puro para fundirse con el fondo */
+    border: 6px solid #000; 
+}
+.indicator::before, .indicator::after {
+    /* Las muescas laterales también a negro */
+    box-shadow: 0px -10px 0 0 #000;
 }
 
 .text-success-custom { color: var(--success-neon); }
