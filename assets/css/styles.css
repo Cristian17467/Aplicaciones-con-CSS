@@ -14,7 +14,7 @@ body, html { height: 100%; margin: 0; font-family: 'Poppins', sans-serif; overfl
     background-size: cover;
 }
 
-/* GLASSMORPHISM */
+/* EFECTOS GLASS */
 .glass-effect, .glass-effect-footer, .glass-item {
     background: var(--glass-bg) !important;
     backdrop-filter: blur(var(--blur-val));
@@ -28,9 +28,9 @@ body, html { height: 100%; margin: 0; font-family: 'Poppins', sans-serif; overfl
 
 /* LAYOUT */
 .mt-titulo-top { margin-top: 80px; } 
-.mb-footer-near { margin-bottom: 20px; }
+.mb-footer-near { margin-bottom: 25px; }
 
-/* --- MENÚ CIRCULAR --- */
+/* --- MENÚ CIRCULAR (SHARE) --- */
 .organic-menu-wrapper { display: flex; justify-content: center; align-items: center; flex-grow: 1; }
 .organic-menu { position: relative; width: 60px; height: 60px; display: flex; justify-content: center; align-items: center; }
 .organic-menu .toggle { 
@@ -38,60 +38,45 @@ body, html { height: 100%; margin: 0; font-family: 'Poppins', sans-serif; overfl
     display: flex; justify-content: center; align-items: center; color: #fff; font-size: 1.8rem; transition: 0.5s; cursor: pointer;
 }
 .organic-menu:hover .toggle { transform: rotate(360deg); color: var(--success-neon); box-shadow: 0 0 20px var(--success-neon); }
-
-.organic-menu li {
-    position: absolute; list-style: none; transition: 0.5s; transition-delay: calc(0.05s * var(--i));
-    transform: rotate(0deg) translateY(0px);
-}
+.organic-menu li { position: absolute; list-style: none; transition: 0.5s; transition-delay: calc(0.05s * var(--i)); transform: rotate(0deg) translateY(0px); }
 .organic-menu:hover li { transform: rotate(calc(360deg / 8 * var(--i))) translateY(calc(-1 * var(--r))); }
-.organic-menu li a { 
-    display: flex; justify-content: center; align-items: center; width: 45px; height: 45px; border-radius: 50%; 
-    transform: rotate(calc(-360deg / 8 * var(--i))); color: #fff; text-decoration: none; transition: 0.3s;
-}
+.organic-menu li a { display: flex; justify-content: center; align-items: center; width: 45px; height: 45px; border-radius: 50%; transform: rotate(calc(-360deg / 8 * var(--i))); color: #fff; text-decoration: none; transition: 0.3s; }
 .glow-item { box-shadow: 0 0 10px var(--clr); }
 .organic-menu li:hover a { background: var(--clr) !important; scale: 1.2; box-shadow: 0 0 35px var(--clr); }
 
-/* --- MENÚ WAVE RECUPERADO --- */
-.navigation { width: 370px; height: 65px; border-radius: 20px; position: relative; display: flex; justify-content: center; align-items: center; }
-.navigation ul { display: flex; width: 100%; padding: 0; margin: 0; justify-content: center; }
-.navigation ul li { list-style: none; position: relative; width: 60px; height: 60px; z-index: 1; }
-.navigation ul li a { display: flex; flex-direction: column; align-items: center; text-decoration: none; }
-.navigation ul li a .icon { line-height: 60px; font-size: 1.35rem; color: #fff; transition: 0.4s; z-index: 2; }
-.navigation ul li a .text { position: absolute; font-size: 0.65rem; color: #fff; opacity: 0; transform: translateY(20px); transition: 0.4s; }
+/* --- MENÚ WAVE (HOVER EFECTO IMAGEN) --- */
+.navigation { width: 400px; height: 70px; border-radius: 20px; position: relative; display: flex; justify-content: center; align-items: center; }
+.navigation ul { display: flex; width: 350px; padding: 0; margin: 0; justify-content: center; }
+.navigation ul li { list-style: none; position: relative; width: 70px; height: 70px; z-index: 1; }
+.navigation ul li a { display: flex; flex-direction: column; align-items: center; text-decoration: none; position: relative; }
+.navigation ul li a .icon { line-height: 70px; font-size: 1.5rem; color: #fff; transition: 0.5s; z-index: 2; }
+.navigation ul li a .text { position: absolute; font-size: 0.7rem; color: #fff; font-weight: 400; opacity: 0; transform: translateY(20px); transition: 0.5s; }
 
-/* Efecto Hover Wave */
-.navigation ul li:hover a .icon { transform: translateY(-32px); color: var(--c); }
-.navigation ul li:hover a .text { opacity: 1; transform: translateY(10px); color: var(--c); }
+/* Acción Hover */
+.navigation ul li:hover a .icon { transform: translateY(-35px); color: var(--c); }
+.navigation ul li:hover a .text { opacity: 1; transform: translateY(10px); color: #fff; }
 
+/* El indicador hundido */
 .indicator { 
-    position: absolute; top: -50%; width: 60px; height: 60px; 
-    border-radius: 50%; border: 6px solid #080808; 
+    position: absolute; top: -50%; width: 70px; height: 70px; 
+    border-radius: 50%; border: 6px solid #0c0d0d; /* Simula profundidad en fondo oscuro */
     transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
     pointer-events: none; opacity: 0;
 }
-.indicator::before { content: ''; position: absolute; top: 48%; left: -20px; width: 20px; height: 20px; background: transparent; border-top-right-radius: 20px; box-shadow: 1px -10px 0 0 #080808; }
-.indicator::after { content: ''; position: absolute; top: 48%; right: -20px; width: 20px; height: 20px; background: transparent; border-top-left-radius: 20px; box-shadow: -1px -10px 0 0 #080808; }
+.indicator::before { content: ''; position: absolute; top: 50%; left: -22px; width: 20px; height: 20px; background: transparent; border-top-right-radius: 20px; box-shadow: 1px -10px 0 0 #0c0d0d; }
+.indicator::after { content: ''; position: absolute; top: 50%; right: -22px; width: 20px; height: 20px; background: transparent; border-top-left-radius: 20px; box-shadow: -1px -10px 0 0 #0c0d0d; }
 
+/* Movimiento y Color Neón al Hover */
 .navigation ul:hover .indicator { opacity: 1; }
-.navigation ul li:nth-child(1):hover ~ .indicator { transform: translateX(-120px); background: #2dfc52; box-shadow: 0 0 25px #2dfc52; }
-.navigation ul li:nth-child(2):hover ~ .indicator { transform: translateX(-60px); background: #ffa117; box-shadow: 0 0 25px #ffa117; }
+.navigation ul li:nth-child(1):hover ~ .indicator { transform: translateX(-140px); background: #2dfc52; box-shadow: 0 0 25px #2dfc52; }
+.navigation ul li:nth-child(2):hover ~ .indicator { transform: translateX(-70px); background: #ffa117; box-shadow: 0 0 25px #ffa117; }
 .navigation ul li:nth-child(3):hover ~ .indicator { transform: translateX(0px); background: #0ef; box-shadow: 0 0 25px #0ef; }
-.navigation ul li:nth-child(4):hover ~ .indicator { transform: translateX(60px); background: #f44336; box-shadow: 0 0 25px #f44336; }
-.navigation ul li:nth-child(5):hover ~ .indicator { transform: translateX(120px); background: #b22222; box-shadow: 0 0 25px #b22222; }
+.navigation ul li:nth-child(4):hover ~ .indicator { transform: translateX(70px); background: #f44336; box-shadow: 0 0 25px #f44336; }
+.navigation ul li:nth-child(5):hover ~ .indicator { transform: translateX(140px); background: #b22222; box-shadow: 0 0 25px #b22222; }
 
-/* --- NAVBAR Y CONTACTO --- */
-.navbar { padding: 0.5rem 0; }
+/* --- EXTRAS NAVBAR Y CONTACTO --- */
 .text-success-custom { color: var(--success-neon); }
-.btn-contact { background: var(--success-neon); color: #000 !important; border-radius: 50px; font-weight: 600; padding: 3px 18px !important; font-size: 0.8rem; transition: 0.3s; }
-
-/* Efecto Luminoso Glow */
-.glow-on-select:focus, .glow-on-select:active { 
-    box-shadow: 0 0 25px var(--success-neon), 0 0 50px var(--success-neon); 
-    transform: scale(0.95);
-    outline: none;
-}
-.glow-on-select:hover { box-shadow: 0 0 15px var(--success-neon); }
-
-/* FOOTER SOCIALS */
-.footer-socials a { color: white; margin: 0 10px; font-size: 1rem; transition: 0.3s; display: inline-block; }
+.btn-contact { background: var(--success-neon); color: #000 !important; border-radius: 50px; font-weight: 600; padding: 4px 20px !important; font-size: 0.85rem; border: none; transition: 0.3s; }
+.glow-on-select:focus, .glow-on-select:active { box-shadow: 0 0 20px var(--success-neon), 0 0 40px var(--success-neon); transform: scale(0.95); outline: none; }
+.footer-socials a { color: white; margin: 0 10px; font-size: 1.1rem; transition: 0.3s; display: inline-block; }
 .footer-socials a:hover { color: var(--success-neon); transform: translateY(-3px); text-shadow: 0 0 10px var(--success-neon); }
